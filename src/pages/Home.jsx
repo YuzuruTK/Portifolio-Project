@@ -71,7 +71,7 @@ const Bottom=styled(motion.div)`
 const Corner=styled.span`position:absolute;width:18px;height:18px;border-color:var(--color-accent);border-style:solid;opacity:.8;&.top{top:-7px;left:-7px;border-width:2px 0 0 2px;}&.bottom{right:-7px;bottom:-7px;border-width:0 2px 2px 0;}`;
 
 export default function Home(){
-  const reduceMotion=useReducedMotion();
+  const reduceMotion=useReducedMotion()===true;
   const [scope, animate]=useAnimate();
   useEffect(()=>{
     if(reduceMotion||!scope.current)return;
@@ -90,7 +90,7 @@ export default function Home(){
       </Copy>
       <Side>
         <FloatCard data-home-reveal {...cardMotion}><PersonaCard><Corner className="top"/><Corner className="bottom"/><CardIndex>NO. 001</CardIndex><CardLabel>01 / Current status</CardLabel><CardTitle>Building<br/>useful things.</CardTitle><CardCopy>Working with software development, SQL, data analysis and internal systems.</CardCopy></PersonaCard></FloatCard>
-        <FloatCard variants={reveal} {...cardMotion}><PersonaCard><Corner className="top"/><Corner className="bottom"/><CardIndex>NO. 002</CardIndex><CardLabel>02 / Technical focus</CardLabel><CardTitle>Code meets<br/>data.</CardTitle><CardCopy>PostgreSQL · TypeScript · React · Cloudflare · Python</CardCopy></PersonaCard></FloatCard>
+        <FloatCard data-home-reveal {...cardMotion}><PersonaCard><Corner className="top"/><Corner className="bottom"/><CardIndex>NO. 002</CardIndex><CardLabel>02 / Technical focus</CardLabel><CardTitle>Code meets<br/>data.</CardTitle><CardCopy>PostgreSQL · TypeScript · React · Cloudflare · Python</CardCopy></PersonaCard></FloatCard>
       </Side>
     </Hero>
     <Marquee data-home-reveal aria-label="Development focus"><MarqueeTrack><span>DESIGN <b>✳</b> BUILD <b>✳</b> BREAK <b>✳</b> LEARN <b>✳</b> REPEAT <b>✳</b> SOFTWARE <b>✳</b> SYSTEMS <b>✳</b> DATA <b>✳</b></span><span aria-hidden="true">DESIGN <b>✳</b> BUILD <b>✳</b> BREAK <b>✳</b> LEARN <b>✳</b> REPEAT <b>✳</b> SOFTWARE <b>✳</b> SYSTEMS <b>✳</b> DATA <b>✳</b></span></MarqueeTrack></Marquee>
