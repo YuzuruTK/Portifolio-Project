@@ -61,7 +61,7 @@ const CardTitle=styled.h3`font-size:clamp(1.45rem,2.3vw,2rem);line-height:.95;le
 const CardCopy=styled.p`margin:.6rem 0 0;color:var(--color-muted);font-size:clamp(.72rem,.95vw,.84rem);line-height:1.5;`;
 const CardIndex=styled.span`position:absolute;right:.85rem;top:.85rem;color:var(--color-muted);font:.6rem var(--font-mono);`;
 const Marquee=styled(motion.div)`
-  position:relative;flex:0 0 auto;overflow:hidden;margin:0 -3.5rem;padding:.68rem 0;color:var(--color-background);background:var(--color-accent);
+  position:relative;flex:0 0 auto;overflow:hidden;margin:0 calc(clamp(1rem,4vw,3.5rem) * -1);padding:.68rem 0;color:var(--color-background);background:var(--color-accent);
   transform:rotate(-.8deg) scale(1.015);font:800 clamp(.9rem,1.7vw,1.2rem) var(--font-display);letter-spacing:.12em;text-transform:uppercase;
   &::before,&::after{content:'';position:absolute;z-index:1;top:0;bottom:0;width:50px;pointer-events:none;}
   &::before{left:0;background:linear-gradient(90deg,var(--color-accent),transparent);}
