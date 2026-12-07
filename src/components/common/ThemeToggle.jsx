@@ -1,61 +1,8 @@
-import { useTheme } from '../../contexts/ThemeContext';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import styled from 'styled-components';
-
-const ToggleButton = styled.button`
-    background: none;
-    border: none;
-    padding: 0;
-    width: 60px;
-    height: 30px;
-    border-radius: 15px;
-    background-color: ${props => props.theme === 'dark' ? '#8A2BE2' : '#FFD700'};
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: ${props => props.theme === 'dark' ? 'flex-start' : 'flex-end'};
-    padding: 0 5px;
-    cursor: pointer;
-    transform: none;
-    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    &:hover {
-        background-color: ${props => props.theme === 'dark' ? '#9D4EFF' : '#FFC400'};
-        transform: none;
-    }
-`;
-
-const ToggleThumb = styled(motion.div)`
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background-color: ${props => props.theme === 'dark' ? '#FFFFFF' : '#333333'};
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: ${props => props.theme === 'dark' ? '#333333' : '#FFFFFF'};
-    font-size: 12px;
-`;
-
-const ThemeToggle = () => {
-    const { theme, toggleTheme } = useTheme();
-
-    return (
-        <ToggleButton
-            onClick={toggleTheme}
-            theme={theme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-        >
-            <ToggleThumb
-                theme={theme}
-                initial={false}
-                animate={{ x: theme === 'dark' ? 0 : 1 }}
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-            >
-                {theme === 'dark' ? '🌙' : '☀️'}
-            </ToggleThumb>
-        </ToggleButton>
-    );
-};
-
-export default ThemeToggle;
+import { THEME_OPTIONS, useTheme } from '../../contexts/ThemeContext';
+const Wrap=styled.div`position:relative;`;
+const Trigger=styled.button`display:inline-flex;align-items:center;gap:.65rem;padding:.65rem .85rem;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-border);font:600 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;transform:skewX(-8deg);transition:border-color .2s,color .2s;&:hover{color:var(--color-accent);border-color:var(--color-accent);transform:skewX(-8deg);}`;
+const Menu=styled.div`position:absolute;right:0;top:calc(100% + .7rem);z-index:150;width:220px;padding:.45rem;background:var(--color-surface);border:1px solid var(--color-border);box-shadow:8px 8px 0 var(--color-shadow);`;
+const Option=styled.button`display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:.2rem;padding:.75rem;border:0;background:${p=>p.$active?'var(--color-surface-alt)':'transparent'};color:var(--color-text);text-align:left;transform:none;&:hover{background:var(--color-surface-alt);color:var(--color-accent);transform:none;}strong{font:700 .85rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;}small{color:var(--color-muted);font:.65rem var(--font-mono);}`;
+export default function ThemeToggle(){const {theme,setTheme}=useTheme();const [open,setOpen]=useState(false);const active=THEME_OPTIONS.find(item=>item.id===theme);return <Wrap><Trigger type="button" aria-haspopup="true" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span>◐</span><span>{active?.label??'Theme'}</span><span>⌄</span></Trigger>{open&&<Menu role="menu">{THEME_OPTIONS.map(item=><Option key={item.id} type="button" role="menuitemradio" aria-checked={theme===item.id} $active={theme===item.id} onClick={()=>{setTheme(item.id);setOpen(false);}}><strong>{item.label}</strong><small>{item.subtitle}</small></Option>)}</Menu>}</Wrap>}
