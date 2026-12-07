@@ -1,89 +1,16 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import styled from 'styled-components';
-import { useNavigate } from 'react-router-dom';
-
-const HomeContainer = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: calc(100vh - 120px);
-    position: relative;
-    overflow: hidden;
-`;
-const HeroContent = styled.div`position: relative; z-index: 2;`;
-const Name = styled(motion.h1)`
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    @media (max-width: 768px) { font-size: 3rem; }
-`;
-const Title = styled(motion.h2)`
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    color: var(--accent);
-    &:after { display: none; }
-    @media (max-width: 768px) { font-size: 1.5rem; }
-`;
-const Description = styled(motion.p)`
-    font-size: 1.2rem;
-    max-width: 680px;
-    margin-bottom: 2rem;
-    line-height: 1.7;
-`;
-const CTAButton = styled(motion.button)`
-    padding: 0.75rem 2rem;
-    font-size: 1.1rem;
-    margin-right: 1rem;
-    margin-bottom: 1rem;
-`;
-const BackgroundElement = styled(motion.div)`
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 0;
-    background-color: var(--primary);
-    opacity: 0.05;
-    z-index: 1;
-    transform: rotate(45deg);
-    &:nth-child(1) { top: -150px; right: -150px; }
-    &:nth-child(2) { bottom: -150px; left: -150px; }
-`;
-
-const Home = () => {
-    const navigate = useNavigate();
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-    };
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 300, damping: 24 } }
-    };
-    const backgroundVariants = {
-        hidden: { scale: 0, rotate: 0 },
-        visible: { scale: 1, rotate: 45, transition: { duration: 1, ease: 'easeOut' } }
-    };
-
-    return (
-        <HomeContainer>
-            <BackgroundElement variants={backgroundVariants} initial="hidden" animate="visible" />
-            <BackgroundElement variants={backgroundVariants} initial="hidden" animate="visible" transition={{ delay: 0.3 }} />
-            <HeroContent as={motion.div} variants={containerVariants} initial="hidden" animate="visible">
-                <Name variants={itemVariants}>Gabriel Buron</Name>
-                <Title variants={itemVariants}>Systems Analyst Assistant · Software Developer</Title>
-                <Description variants={itemVariants}>
-                    Computer Science student and technology professional working with software development,
-                    systems analysis, SQL and data. I build and improve applications, integrations and data
-                    workflows, with hands-on experience across PostgreSQL, TypeScript, Python and cloud platforms.
-                </Description>
-                <div>
-                    <CTAButton variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => navigate('/about')}>About Me</CTAButton>
-                    <CTAButton variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => navigate('/projects')}>Projects</CTAButton>
-                    <CTAButton variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => navigate('/contact')}>Contact</CTAButton>
-                </div>
-            </HeroContent>
-        </HomeContainer>
-    );
-};
-
-export default Home;
+import { Link } from 'react-router-dom';
+import PersonaCard from '../components/ui/PersonaCard';
+const Hero=styled.section`display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);align-items:end;gap:clamp(2rem,6vw,6rem);min-height:min(690px,calc(100vh - 150px));padding:2rem 0 4rem;@media(max-width:800px){grid-template-columns:1fr;min-height:auto;padding-top:2rem;}`;
+const Eyebrow=styled.p`display:flex;align-items:center;gap:.7rem;margin:0 0 1.5rem;color:var(--color-accent);font:600 .75rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;&::before{content:'';width:28px;height:2px;background:currentColor;}`;
+const Name=styled(motion.h1)`max-width:900px;color:var(--color-text);font-size:clamp(4.5rem,13vw,11rem);line-height:.78;letter-spacing:-.055em;span{display:block;color:var(--color-accent);margin-left:clamp(1rem,7vw,6rem);}`;
+const Role=styled.p`max-width:620px;margin:2rem 0 1.6rem;color:var(--color-muted);font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.7;`;
+const Actions=styled.div`display:flex;flex-wrap:wrap;gap:.8rem;`;
+const Action=styled(Link)`display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:48px;padding:.8rem 1.25rem;color:var(--color-background);background:var(--color-accent);border:1px solid var(--color-accent);font:700 .75rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;transform:skewX(-8deg);transition:transform .2s,box-shadow .2s,background .2s;&:hover{color:var(--color-background);background:var(--color-text);border-color:var(--color-text);transform:skewX(-8deg) translateY(-3px);box-shadow:5px 5px 0 var(--color-shadow);}&.secondary{color:var(--color-text);background:transparent;border-color:var(--color-border);}&.secondary:hover{color:var(--color-background);background:var(--color-accent);border-color:var(--color-accent);}`;
+const Side=styled.div`display:flex;flex-direction:column;gap:1rem;@media(max-width:800px){display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}`;
+const CardLabel=styled.p`margin:0 0 .7rem;color:var(--color-accent);font:600 .68rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;`;
+const CardTitle=styled.h3`font-size:1.65rem;line-height:1;`;
+const CardCopy=styled.p`margin:.7rem 0 0;color:var(--color-muted);font-size:.9rem;`;
+const Bottom=styled.div`display:flex;justify-content:space-between;gap:1rem;padding-top:1.1rem;border-top:1px solid var(--color-border);color:var(--color-muted);font:.65rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;@media(max-width:560px){flex-direction:column;}`;
+export default function Home(){const reduceMotion=useReducedMotion();return <><Hero><div><Eyebrow>Software · Systems · Data</Eyebrow><Name initial={{opacity:0,x:reduceMotion?0:-35}} animate={{opacity:1,x:0}} transition={{duration:reduceMotion?0:.55}}>GABRIEL<span>BURON.</span></Name><Role>Systems Analyst Assistant & Software Developer. I turn complex systems, data and everyday problems into practical software.</Role><Actions><Action to="/projects">Explore projects <span>↗</span></Action><Action className="secondary" to="/about">Get to know me</Action></Actions></div><Side><PersonaCard><CardLabel>01 / Current status</CardLabel><CardTitle>Building useful things.</CardTitle><CardCopy>Working with software development, SQL, data analysis and internal systems.</CardCopy></PersonaCard><PersonaCard><CardLabel>02 / Technical focus</CardLabel><CardTitle>Code meets data.</CardTitle><CardCopy>PostgreSQL · TypeScript · React · Cloudflare · Python</CardCopy></PersonaCard></Side></Hero><Bottom><span>Computer Science · Unijuí</span><span>Based in Ijuí, Brazil</span><span>Portfolio / 2026</span></Bottom></>}
