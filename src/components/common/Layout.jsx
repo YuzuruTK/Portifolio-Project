@@ -28,7 +28,7 @@ export default function Layout({ children }) {
   return <>
     <Header />
     <Main $home={isHome}>
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait" initial={isHome}>
         <PageFrame key={location.pathname} $home={isHome} variants={reduceMotion || isHome ? undefined : pageVariants} initial={reduceMotion || isHome ? false : 'initial'} animate={reduceMotion || isHome ? { opacity: 1 } : 'enter'} exit={reduceMotion || isHome ? { opacity: 1 } : 'exit'}>
           {children}
         </PageFrame>
