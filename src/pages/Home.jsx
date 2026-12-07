@@ -1,19 +1,13 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useAnimate, useReducedMotion } from 'framer-motion';
+import { useEffect } from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import PersonaCard from '../components/ui/PersonaCard';
 
-const reveal = {
-  hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: .58, ease: [.22, 1, .36, 1] } }
-};
-const group = {
-  hidden: {},
-  show: { transition: { staggerChildren: .1, delayChildren: .08 } }
-};
 const HomeSequence = styled(motion.div)`
   display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:hidden;
   padding:clamp(.8rem,1.8vh,1.5rem) clamp(1rem,4vw,3.5rem) .75rem;
+  ${p=>!p.$reduceMotion&&'& [data-home-reveal]{opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);will-change:opacity,transform,filter;}'}
   @media(max-width:800px){padding:.65rem 1rem .55rem;}
 `;
 const Hero=styled.section`
@@ -78,23 +72,28 @@ const Corner=styled.span`position:absolute;width:18px;height:18px;border-color:v
 
 export default function Home(){
   const reduceMotion=useReducedMotion();
+  const [scope, animate]=useAnimate();
+  useEffect(()=>{
+    if(reduceMotion||!scope.current)return;
+    const controls=[...scope.current.querySelectorAll('[data-home-reveal]')].map((element,index)=>animate(element,{opacity:1,y:0,filter:'blur(0px)'},{duration:.58,delay:index*.1,ease:[.22,1,.36,1]}));
+    return ()=>controls.forEach(control=>control.stop());
+  },[animate,reduceMotion,scope]);
   const cardMotion=reduceMotion?{}:{whileHover:{y:-7,rotateX:2,rotateY:-2,transition:{type:'spring',stiffness:260,damping:18}}};
-  const sequence=reduceMotion?{}:{variants:group,initial:'hidden',animate:'show'};
-  return <HomeSequence {...sequence}>
+  return <HomeSequence ref={scope} $reduceMotion={reduceMotion}>
     <Hero>
       {!reduceMotion&&<Orbit aria-hidden="true"><OrbitDot/></Orbit>}
-      <Copy variants={group}>
-        <Eyebrow variants={reveal}>Software · Systems · Data <span>✦</span></Eyebrow>
-        <Name variants={reveal}>GABRIEL<span>BURON.</span></Name>
-        <Role variants={reveal}>Systems Analyst Assistant & Software Developer. I turn complex systems, data and everyday problems into practical software.</Role>
-        <Actions variants={reveal}><Action to="/projects">Explore projects <span>↗</span></Action><Action className="secondary" to="/about">Get to know me <span>＋</span></Action></Actions>
+      <Copy>
+        <Eyebrow data-home-reveal>Software · Systems · Data <span>✦</span></Eyebrow>
+        <Name data-home-reveal>GABRIEL<span>BURON.</span></Name>
+        <Role data-home-reveal>Systems Analyst Assistant & Software Developer. I turn complex systems, data and everyday problems into practical software.</Role>
+        <Actions data-home-reveal><Action to="/projects">Explore projects <span>↗</span></Action><Action className="secondary" to="/about">Get to know me <span>＋</span></Action></Actions>
       </Copy>
-      <Side variants={group}>
-        <FloatCard variants={reveal} {...cardMotion}><PersonaCard><Corner className="top"/><Corner className="bottom"/><CardIndex>NO. 001</CardIndex><CardLabel>01 / Current status</CardLabel><CardTitle>Building<br/>useful things.</CardTitle><CardCopy>Working with software development, SQL, data analysis and internal systems.</CardCopy></PersonaCard></FloatCard>
+      <Side>
+        <FloatCard data-home-reveal {...cardMotion}><PersonaCard><Corner className="top"/><Corner className="bottom"/><CardIndex>NO. 001</CardIndex><CardLabel>01 / Current status</CardLabel><CardTitle>Building<br/>useful things.</CardTitle><CardCopy>Working with software development, SQL, data analysis and internal systems.</CardCopy></PersonaCard></FloatCard>
         <FloatCard variants={reveal} {...cardMotion}><PersonaCard><Corner className="top"/><Corner className="bottom"/><CardIndex>NO. 002</CardIndex><CardLabel>02 / Technical focus</CardLabel><CardTitle>Code meets<br/>data.</CardTitle><CardCopy>PostgreSQL · TypeScript · React · Cloudflare · Python</CardCopy></PersonaCard></FloatCard>
       </Side>
     </Hero>
-    <Marquee variants={reveal} aria-label="Development focus"><MarqueeTrack><span>DESIGN <b>✳</b> BUILD <b>✳</b> BREAK <b>✳</b> LEARN <b>✳</b> REPEAT <b>✳</b> SOFTWARE <b>✳</b> SYSTEMS <b>✳</b> DATA <b>✳</b></span><span aria-hidden="true">DESIGN <b>✳</b> BUILD <b>✳</b> BREAK <b>✳</b> LEARN <b>✳</b> REPEAT <b>✳</b> SOFTWARE <b>✳</b> SYSTEMS <b>✳</b> DATA <b>✳</b></span></MarqueeTrack></Marquee>
-    <Bottom variants={reveal}><span>Computer Science · Unijuí</span><span>Based in Ijuí, Brazil</span><span>Portfolio / 2026</span></Bottom>
+    <Marquee data-home-reveal aria-label="Development focus"><MarqueeTrack><span>DESIGN <b>✳</b> BUILD <b>✳</b> BREAK <b>✳</b> LEARN <b>✳</b> REPEAT <b>✳</b> SOFTWARE <b>✳</b> SYSTEMS <b>✳</b> DATA <b>✳</b></span><span aria-hidden="true">DESIGN <b>✳</b> BUILD <b>✳</b> BREAK <b>✳</b> LEARN <b>✳</b> REPEAT <b>✳</b> SOFTWARE <b>✳</b> SYSTEMS <b>✳</b> DATA <b>✳</b></span></MarqueeTrack></Marquee>
+    <Bottom data-home-reveal><span>Computer Science · Unijuí</span><span>Based in Ijuí, Brazil</span><span>Portfolio / 2026</span></Bottom>
   </HomeSequence>;
 }
